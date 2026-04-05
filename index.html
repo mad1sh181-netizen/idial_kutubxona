@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kitoblar Kutubxonasi</title>
+  <style>
+    /* CSS O'ZGARUVCHILARI */
+    :root {
+      --primary-color: #2980b9;
+      --primary-dark: #1f6391;
+      --primary-light: rgba(41, 128, 185, 0.1);
+      --danger-color: #e74c3c;
+      --danger-dark: #c0392b;
+      --success-color: #27ae60;
+      --text-primary: #2c3e50;
+      --text-secondary: #34495e;
+      --text-light: #7f8c8d;
+      --bg-body: #f5f7fa;
+      --bg-white: white;
+      --bg-light: #f8f9fa;
+      --border-color: #dfe6e9;
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.25s ease;
+    }
+
+    /* UMUMIY STILLAR */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding-bottom: 2rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--bg-white);
+      padding: 1.2rem 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: Georgia, serif;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo i {
+      color: var(--primary-color);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      color: var(--primary-color);
+    }
+
+    .menu a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--primary-color);
+      border-radius: 1px;
+    }
+
+    /* SEARCH BAR */
+    .search-container {
+      position: relative;
+      max-width: 500px;
+      width: 100%;
+      margin: 0 1.5rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 3rem;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      transition: var(--transition);
+      background-color: var(--bg-light);
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(41,128,185,0.15);
+      background-color: var(--bg-white);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    /* TUGMALAR VA PROFIL */
+    .btn {
+      padding: 0.6rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: var(--danger-color);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-dark);
+    }
+
+    /* PROFIL SECTION */
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--primary-light);
+      padding: 0.4rem 1.2rem 0.4rem 0.8rem;
+      border-radius: 40px;
+      border: 2px solid var(--primary-color);
+    }
+
+    .profile-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .profile-welcome {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-welcome span:first-child {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .profile-name {
+      font-weight: 700;
+      color: var(--primary-color);
+      font-size: 1rem;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    /* PINTEREST STYLE MODAL CONTENT */
+    .modal-content {
+      background: var(--bg-white);
+      padding: 2.5rem 2rem;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+      animation: modalPinterest 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      transform-origin: center;
+    }
+
+    @keyframes modalPinterest {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .modal-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+      font-family: Georgia, serif;
+      letter-spacing: -0.5px;
+    }
+
+    .close-btn {
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--text-light);
+      background: none;
+      border: none;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .close-btn:hover {
+      background: var(--bg-light);
+      color: var(--danger-color);
+      transform: rotate(90deg);
+    }
+
+    /* PINTEREST STYLE FORM */
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: var(--bg-light);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      background: white;
+      box-shadow: 0 0 0 4px var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .form-input:hover {
+      border-color: var(--primary-color);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-submit::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .form-submit:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .form-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(41,128,185,0.4);
+    }
+
+    .form-submit:active {
+      transform: translateY(-1px);
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--border-color);
+    }
+
+    .form-footer span {
+      color: var(--text-light);
+    }
+
+    .form-footer button {
+      background: none;
+      border: none;
+      color: var(--primary-color);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    .form-footer button:hover {
+      background: var(--primary-light);
+      transform: translateX(5px);
+    }
+
+    /* PDF MODAL */
+    .pdf-modal .modal-content {
+      max-width: 90%;
+      max-height: 90vh;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pdf-viewer-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #f0f0f0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .pdf-toolbar {
+      background: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .pdf-frame {
+      flex: 1;
+      border: none;
+      background: white;
+    }
+
+    /* KATEGORIYALAR */
+    .categories-section {
+      padding: 2rem 0 1rem;
+    }
+
+    .categories-container {
+      background: var(--bg-white);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin: 0 1rem;
+    }
+
+    .categories-list {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .category-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-md);
+      min-width: 100px;
+      text-align: center;
+      border: 2px solid transparent;
+      background: var(--bg-light);
+    }
+
+    .category-item:hover {
+      transform: translateY(-4px);
+      background: var(--primary-light);
+    }
+
+    .category-item.active {
+      background: var(--primary-light);
+      border-color: var(--primary-color);
+    }
+
+    .category-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border: 3px solid var(--bg-white);
+      margin-bottom: 0.7rem;
+    }
+
+    .category-item.active .category-icon {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 6px rgba(41,128,185,0.2);
+    }
+
+    .category-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* KITOBlAR */
+    .books-section {
+      padding: 1rem 0 3rem;
+    }
+
+    .books-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .books-count {
+      font-size: 1rem;
+      color: var(--text-light);
+      background: var(--primary-light);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.8rem;
+      padding: 0 1rem;
+    }
+
+    .book-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      cursor: pointer;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    }
+
+    .book-card.hidden {
+      display: none;
+    }
+
+    .book-image {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-info {
+      padding: 1.2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .book-author {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      font-style: italic;
+    }
+
+    .book-category {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      background: var(--bg-light);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: auto;
+    }
+
+    .book-pdf-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--success-color);
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      z-index: 10;
+    }
+
+    .book-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .read-btn {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .read-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .info-btn {
+      background: var(--bg-light);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .info-btn:hover {
+      background: #e9ecef;
+    }
+
+    /* NO RESULT MESSAGE */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-light);
+    }
+
+    .no-results i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--border-color);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .navbar {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      
+      .search-container {
+        order: 3;
+        flex: 1 0 100%;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem;
+      }
+      
+      .menu {
+        gap: 1rem;
+      }
+      
+      .categories-container {
+        margin: 0 0.5rem;
+        padding: 1.2rem;
+      }
+      
+      .categories-list {
+        gap: 1rem;
+      }
+      
+      .category-item {
+        min-width: 85px;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .category-icon {
+        width: 70px;
+        height: 70px;
+      }
+      
+      .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1.2rem;
+        padding: 0 0.5rem;
+      }
+      
+      .book-image {
+        height: 250px;
+      }
+      
+      .books-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .pdf-modal .modal-content {
+        max-width: 95%;
+        padding: 0.5rem;
+      }
+      
+      .book-actions {
+        flex-direction: column;
+      }
+      
+      .profile-section {
+        gap: 0.5rem;
+      }
+      
+      .profile-info {
+        padding: 0.3rem 0.8rem 0.3rem 0.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+      
+      .book-image {
+        height: 220px;
+      }
+      
+      .book-info {
+        padding: 1rem;
+      }
+      
+      .book-title {
+        font-size: 1rem;
+      }
+      
+      .modal-content {
+        padding: 2rem 1.5rem;
+      }
+      
+      .profile-welcome span:first-child {
+        display: none;
+      }
+    }
+
+    /* UTILITY CLASSES */
+    .hidden {
+      display: none !important;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .mb-3 { margin-bottom: 1.5rem; }
+
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mt-3 { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <span>📚</span>
+      <span>Kitoblar Olami</span>
+    </a>
+    
+    <!-- SEARCH BAR -->
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        class="search-box" 
+        id="searchInput" 
+        placeholder="Kitob nomi, muallif yoki kategoriya bo'yicha qidiring..."
+      >
+    </div>
+    
+    <div class="menu">
+      <a href="#" class="active">Bosh sahifa</a>
+      <a href="#">Yangiliklar</a>
+      
+      <!-- KIRISH TUGMASI (faqat login bo'lmaganda) -->
+      <button id="authBtn" class="btn btn-primary">Kirish</button>
+      
+      <!-- PROFIL SECTION (faqat login bo'lganda) -->
+      <div id="profileSection" class="profile-section hidden">
+        <div class="profile-info">
+          <div class="profile-avatar" id="profileAvatar">👤</div>
+          <div class="profile-welcome">
+            <span>Xush kelibsiz</span>
+            <span class="profile-name" id="profileName">Ism</span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-danger">Chiqish</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- AUTH MODAL (Kirish va Ro'yxatdan o'tish) - PINTEREST STYLE -->
+  <div id="auth-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="authModalTitle">Kirish</h2>
+        <button class="close-btn" id="closeAuthModal">×</button>
+      </div>
+      
+      <!-- Kirish formasi -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Email</label>
+          <input type="email" id="loginEmail" class="form-input" required placeholder="example@mail.com">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Parol</label>
+          <input type="password" id="loginPassword" class="form-input" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="form-submit">Kirish</button>
+        <div class="form-footer">
+          <span>Hisobingiz yo'qmi? </span>
+          <button type="button" id="showRegisterForm">Ro'yxatdan o'tish</button>
+        </div>
+      </form>
+
+      <!-- Ro'yxatdan o'tish formasi -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="registerName" class="form-label">To'liq ism</label>
+          <input type="text" id="registerName" class="form-input" required placeholder="Ism Familiya">
+        </div>
+        <div class="form-group">
+          <label for="registerEmail" class="form-label">Email</label>
+          <input type="email" id="registerEmail" class="form-input" required placeholder="example@mail.com">
+        </div>
+        <div class="form-group">
+          <label for="registerPassword" class="form-label">Parol</label>
+          <input type="password" id="registerPassword" class="form-input" required placeholder="Kamida 6 belgi">
+        </div>
+        <div class="form-group">
+          <label for="registerConfirmPassword" class="form-label">Parolni tasdiqlang</label>
+          <input type="password" id="registerConfirmPassword" class="form-input" required placeholder="Parolni qayta yozing">
+        </div>
+        <button type="submit" class="form-submit">Ro'yxatdan o'tish</button>
+        <div class="form-footer">
+          <span>Hisobingiz bormi? </span>
+          <button type="button" id="showLoginForm">Kirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PDF VIEWER MODAL -->
+  <div id="pdf-modal" class="modal pdf-modal">
+    <div class="modal-content">
+      <div class="pdf-toolbar">
+        <h3 id="pdf-title" class="modal-title">Kitobni o'qish</h3>
+        <div class="pdf-actions">
+          <button id="download-pdf" class="btn btn-success">Yuklab olish</button>
+          <button id="close-pdf" class="close-btn">×</button>
+        </div>
+      </div>
+      <div class="pdf-viewer-container">
+        <iframe id="pdf-frame" class="pdf-frame" src="" frameborder="0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    
+    <!-- CATEGORIES SECTION -->
+    <section class="categories-section">
+      <div class="categories-container">
+        <div class="categories-list" id="categoriesList">
+          <div class="category-item active" data-category="all">
+            <div class="category-icon" style="background-image:url('https://images.pexels.com/photos/14104038/pexels-photo-14104038.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')"></div>
+            <span class="category-name">Hammasi</span>
+          </div>
+
+          <div class="category-item" data-category="fantasy">
+            <div class="category-icon" style="background-image:url('https://i.pinimg.com/736x/21/7e/c7/217ec701ed017b31c2271181eaa1c275.jpg')"></div>
+            <span class="category-name">Fantasy</span>
+          </div>
+
+          <div class="category-item" data-category="classic">
+            <div class="category-icon" style="background-image:url('https://i.pinimg.com/736x/e5/5d/c6/e55dc623c136268f0eb15ae42f3e37f4.jpg')"></div>
+            <span class="category-name">Klassika</span>
+          </div>
+
+          <div class="category-item" data-category="detective">
+            <div class="category-icon" style="background-image:url('https://i.pinimg.com/1200x/25/e5/f0/25e5f042b11a1b96b561057dd2464974.jpg')"></div>
+            <span class="category-name">Detektiv</span>
+          </div>
+
+          <div class="category-item" data-category="modern">
+            <div class="category-icon" style="background-image:url('https://i.pinimg.com/736x/32/c3/12/32c312b26d2fe70af3030ad3716d599c.jpg')"></div>
+            <span class="category-name">Zamonaviy</span>
+          </div>
+
+          <div class="category-item" data-category="science">
+            <div class="category-icon" style="background-image:url('https://i.pinimg.com/1200x/0a/15/69/0a1569b17ab78088aabf2295116f23db.jpg')"></div>
+            <span class="category-name">Ilmiy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKS SECTION -->
+    <section class="books-section">
+      <div class="books-header">
+        <h2 class="section-title">Kitoblar Kolleksiyasi</h2>
+        <div class="books-count" id="booksCount">12 ta kitob</div>
+      </div>
+      
+      <div class="books-grid" id="bookGrid">
+        <!-- Kitoblar JavaScript orqali yuklanadi -->
+      </div>
+    </section>
+  </main>
+   
+
+
+<!-- KITOB MA'LUMOTI MODAL -->
+<div id="book-info-modal" class="modal">
+  <div class="modal-content" style="max-width: 500px; padding: 2rem;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="bookModalTitle">Kitob haqida</h2>
+      <button class="close-btn" id="closeBookModal">×</button>
+    </div>
+    
+    <div id="bookInfoContent" style="text-align: center;">
+      <!-- JavaScript bu yerni to'ldiradi -->
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    // KITOBLAR MA'LUMOTLARI
+    const books = [
+      {
+        id: 1,
+        title: "The Forgotten Dawn",
+        author: "Jane Smith",
+        category: "fantasy",
+        image: "https://i.pinimg.com/1200x/47/5f/40/475f4037d1df064b68d51516ee148b96.jpg",
+        description: "Fantasy janridagi sarguzashtli kitob",
+        pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        hasPdf: true
+      },
+      {
+        id: 2,
+        title: "The Midnight Library",
+        author: "Matt Haig",
+        category: "fantasy",
+        image: "https://i.pinimg.com/736x/6a/35/b2/6a35b27ec8059ca257fa30948d80b6f6.jpg",
+        description: "Hayotning turli imkoniyatlari haqida",
+        pdfUrl: "https://www.africau.edu/images/default/sample.pdf",
+        hasPdf: true
+      },
+      {
+        id: 3,
+        title: "O'tkan Kunlar",
+        author: "Abdulla Qodiriy",
+        category: "classic",
+        image: "https://hilolnashr.uz/image/cache/catalog/001-Kitoblar/003_boshqalar/002_badiy/2024/ok1-550x550h.jpg",
+        description: "O'zbek adabiyotining klassik asari",
+        pdfUrl: "https://arm.navoiy-uni.uz/wp-content/uploads/2019/04/utgan_kunlar_ziyouz_com.pdf",
+        hasPdf: true
+      },
+      {
+        id: 4,
+        title: "The Last Clue",
+        author: "Arthur Conan",
+        category: "detective",
+        image: "https://i.pinimg.com/1200x/56/dc/e0/56dce0d2693e39b1d785f86a2eb58c34.jpg",
+        description: "Sirli qotillik ishi haqida detektiv",
+        pdfUrl: null,
+        hasPdf: false
+      },
+      {
+        id: 5,
+        title: "The $2000 Funnel",
+        author: "John Marketing",
+        category: "modern",
+        image: "https://i.pinimg.com/1200x/1c/0a/8c/1c0a8c3be3112696a99157a1407e8ec8.jpg",
+        description: "Zamonaviy marketing strategiyalari",
+        pdfUrl: "https://www.clickdimensions.com/links/TestPDFfile.pdf",
+        hasPdf: true
+      },
+      {
+        id: 6,
+        title: "Alice in Neverland",
+        author: "Lewis Carroll",
+        category: "fantasy",
+        image: "https://i.pinimg.com/1200x/d9/87/03/d98703c21f478a69504445b96e84d8de.jpg",
+        description: "Mojaroli sarguzashtlar olami",
+        pdfUrl: null,
+        hasPdf: false
+      },
+      {
+        id: 7,
+        title: "Dark Web Mystery",
+        author: "Sarah Tech",
+        category: "detective",
+        image: "https://i.pinimg.com/736x/3c/a3/d7/3ca3d7fab3cc1da2044a7f370f0d049b.jpg",
+        description: "Internet dunyosidagi sirlar",
+        pdfUrl: "https://www.orimi.com/pdf-test.pdf",
+        hasPdf: true
+      },
+      {
+        id: 8,
+        title: "Darkness of DNA",
+        author: "James Watson",
+        category: "modern",
+        image: "https://i.pinimg.com/736x/2c/ca/3d/2cca3dd7a9d57f0f216bc9879548453a.jpg",
+        description: "Genetika sirlari haqida",
+        pdfUrl: null,
+        hasPdf: false
+      },
+      {
+        id: 9,
+        title: "House of Stars",
+        author: "Emily Night",
+        category: "modern",
+        image: "https://i.pinimg.com/736x/8d/fa/41/8dfa416ba9588ec18b50c04e2793cfa7.jpg",
+        description: "Zamonaviy roman",
+        pdfUrl: "https://css4.pub/2015/textbook/somatosensory.pdf",
+        hasPdf: true
+      },
+      {
+        id: 10,
+        title: "Cosmic Wonders",
+        author: "Neil Space",
+        category: "science",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8ehn7zgjTKsGPxD2-2s2NsJ2im1W9F6eJnw&s",
+        description: "Koinotning sirli dunyosi",
+        pdfUrl: null,
+        hasPdf: false
+      },
+      {
+        id: 11,
+        title: "Sherlock Holmes",
+        author: "Arthur Conan Doyle",
+        category: "detective",
+        image: "https://i.pinimg.com/736x/b1/99/ed/b199ed1dfa18edba477ec8a30373247d.jpg",
+        description: "Mashhur detektiv hikoyalari",
+        pdfUrl: "https://filesamples.com/samples/document/pdf/sample3.pdf",
+        hasPdf: true
+      },
+      {
+        id: 12,
+        title: "The Great Gatsby",
+        author: "F. Scott Fitzgerald",
+        category: "classic",
+        image: "https://i.pinimg.com/1200x/90/4a/48/904a48be49dcddac98befe3ae4845930.jpg",
+        description: "Amerika klassikasi",
+        pdfUrl: null,
+        hasPdf: false
+      }
+    ];
+
+    // DOM ELEMENTLARI
+    const authModal = document.getElementById('auth-modal');
+    const pdfModal = document.getElementById('pdf-modal');
+    const authBtn = document.getElementById('authBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const profileSection = document.getElementById('profileSection');
+    const profileName = document.getElementById('profileName');
+    const profileAvatar = document.getElementById('profileAvatar');
+    const closeAuthModal = document.getElementById('closeAuthModal');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const showRegisterForm = document.getElementById('showRegisterForm');
+    const showLoginForm = document.getElementById('showLoginForm');
+    const authModalTitle = document.getElementById('authModalTitle');
+    const searchInput = document.getElementById('searchInput');
+    const categoriesList = document.getElementById('categoriesList');
+    const bookGrid = document.getElementById('bookGrid');
+    const booksCount = document.getElementById('booksCount');
+    const pdfFrame = document.getElementById('pdf-frame');
+    const pdfTitle = document.getElementById('pdf-title');
+    const downloadPdfBtn = document.getElementById('download-pdf');
+    const closePdfBtn = document.getElementById('close-pdf');
+
+    // JORIY HOLAT
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentUser = null;
+    let currentPdfUrl = '';
+
+    // MAVJUD FOYDALANUVCHILAR (localStorage)
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+
+    // KITOBlarni EKRANGA CHIQARISH
+    function renderBooks() {
+      bookGrid.innerHTML = '';
+      
+      let filteredBooks = books.filter(book => {
+        const categoryMatch = currentCategory === 'all' || book.category === currentCategory;
+        const searchMatch = !currentSearch || 
+          book.title.toLowerCase().includes(currentSearch.toLowerCase()) ||
+          book.author.toLowerCase().includes(currentSearch.toLowerCase()) ||
+          book.category.toLowerCase().includes(currentSearch.toLowerCase()) ||
+          book.description.toLowerCase().includes(currentSearch.toLowerCase());
+        
+        return categoryMatch && searchMatch;
+      });
+      
+      booksCount.textContent = `${filteredBooks.length} ta kitob`;
+      
+      if (filteredBooks.length === 0) {
+        bookGrid.innerHTML = `
+          <div class="no-results">
+            <div>🔍</div>
+            <h3>Hech narsa topilmadi</h3>
+            <p>"${currentSearch}" bo'yicha hech qanday kitob topilmadi</p>
+          </div>
+        `;
+        return;
+      }
+      
+      filteredBooks.forEach(book => {
+        const bookCard = document.createElement('div');
+        bookCard.className = 'book-card';
+        bookCard.dataset.category = book.category;
+        
+        const pdfBadge = book.hasPdf ? 
+          `<div class="book-pdf-badge">📕 PDF</div>` : '';
+        
+        bookCard.innerHTML = `
+          ${pdfBadge}
+          <img src="${book.image}" class="book-image" alt="${book.title}">
+          <div class="book-info">
+            <h3 class="book-title">${book.title}</h3>
+            <p class="book-author">${book.author}</p>
+            <span class="book-category">${getCategoryName(book.category)}</span>
+            
+            <div class="book-actions">
+              ${book.hasPdf ? 
+                `<button class="action-btn read-btn" data-id="${book.id}">
+                  📖 O'qish
+                </button>` : 
+                `<button class="action-btn read-btn" data-id="${book.id}" disabled>
+                  📖 PDF mavjud emas
+                </button>`
+              }
+              <button class="action-btn info-btn" data-id="${book.id}">
+                ℹ️ Ma'lumot
+              </button>
+            </div>
+          </div>
+        `;
+        
+        bookGrid.appendChild(bookCard);
+      });
+
+      addBookEventListeners();
+    }
+
+    function addBookEventListeners() {
+      document.querySelectorAll('.read-btn').forEach(btn => {
+        if (!btn.disabled) {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            if (!currentUser) {
+              alert('Iltimos, avval tizimga kiring yoki ro\'yxatdan o\'ting!');
+              authModal.classList.add('show');
+              return;
+            }
+            
+            const bookId = parseInt(btn.dataset.id);
+            openPdf(bookId);
+          });
+        }
+      });
+
+      document.querySelectorAll('.info-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const bookId = parseInt(btn.dataset.id);
+          showBookInfo(bookId);
+        });
+      });
+
+      document.querySelectorAll('.book-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('.book-actions')) {
+            const bookId = parseInt(card.querySelector('[data-id]').dataset.id);
+            showBookInfo(bookId);
+          }
+        });
+      });
+    }
+
+    function openPdf(bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (!book || !book.hasPdf || !book.pdfUrl) {
+        alert('Uzr, bu kitobning PDF versiyasi mavjud emas.');
+        return;
+      }
+
+      currentPdfUrl = book.pdfUrl;
+      pdfTitle.textContent = `📖 ${book.title}`;
+      pdfFrame.src = book.pdfUrl;
+      pdfModal.classList.add('show');
+    }
+
+    function showBookInfo(bookId) {
+  const book = books.find(b => b.id === bookId);
+  if (!book) return;
+
+  const pdfStatus = book.hasPdf 
+    ? "✅ PDF mavjud (o'qish mumkin)" 
+    : "❌ PDF hali yuklanmagan";
+
+  const message = `
+📖 ${book.title}
+✍️ ${book.author}
+🏷️ ${getCategoryName(book.category)}
+📝 ${book.description || "Tavsif mavjud emas"}
+
+${pdfStatus}
+
+(Batafsil ma'lumot uchun "O'qish" tugmasini bosing)
+  `.trim();
+
+  alert(message);
+}
+
+    function getCategoryName(category) {
+      const categoryNames = {
+        'all': 'Hammasi',
+        'fantasy': 'Fantasy',
+        'classic': 'Klassika',
+        'detective': 'Detektiv',
+        'modern': 'Zamonaviy',
+        'science': 'Ilmiy'
+      };
+      return categoryNames[category] || category;
+    }
+
+    // PROFILNI YANGILASH
+    function updateProfileSection() {
+      if (currentUser) {
+        // Profilni ko'rsatish
+        profileSection.classList.remove('hidden');
+        authBtn.classList.add('hidden');
+        
+        // Profil ma'lumotlarini yangilash
+        const firstName = currentUser.name.split(' ')[0];
+        profileName.textContent = firstName;
+        profileAvatar.textContent = firstName.charAt(0).toUpperCase();
+      } else {
+        // Kirish tugmasini ko'rsatish
+        profileSection.classList.add('hidden');
+        authBtn.classList.remove('hidden');
+      }
+    }
+
+    // KATEGORIYA FILTERI
+    categoriesList.addEventListener('click', (e) => {
+      const categoryItem = e.target.closest('.category-item');
+      if (!categoryItem) return;
+      
+      document.querySelectorAll('.category-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      categoryItem.classList.add('active');
+      
+      currentCategory = categoryItem.dataset.category;
+      renderBooks();
+    });
+
+    // QIDIRUV
+    let searchTimeout;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        currentSearch = searchInput.value.trim();
+        renderBooks();
+      }, 300);
+    });
+
+    // AUTH BUTTON
+    authBtn.addEventListener('click', () => {
+      authModal.classList.add('show');
+    });
+
+    // LOGOUT
+    logoutBtn.addEventListener('click', () => {
+      if (confirm('Haqiqatan ham hisobdan chiqmoqchimisiz?')) {
+        currentUser = null;
+        updateProfileSection();
+        alert('Muvaffaqiyatli chiqdingiz!');
+      }
+    });
+
+    // MODALNI YOPISH
+    closeAuthModal.addEventListener('click', () => {
+      authModal.classList.remove('show');
+    });
+
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) {
+        authModal.classList.remove('show');
+      }
+    });
+
+    // FORMALARNI ALMASHTIRISH
+    showRegisterForm.addEventListener('click', () => {
+      loginForm.classList.add('hidden');
+      registerForm.classList.remove('hidden');
+      authModalTitle.textContent = 'Ro\'yxatdan o\'tish';
+    });
+
+    showLoginForm.addEventListener('click', () => {
+      registerForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+      authModalTitle.textContent = 'Kirish';
+    });
+
+    // LOGIN FORM SUBMIT
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      const user = users.find(u => u.email === email && u.password === password);
+      
+      if (user) {
+        currentUser = user;
+        updateProfileSection();
+        authModal.classList.remove('show');
+        loginForm.reset();
+        
+        // Xush kelibsiz xabari
+        const firstName = user.name.split(' ')[0];
+        alert(`Xush kelibsiz, ${firstName}!`);
+      } else {
+        alert('Email yoki parol noto\'g\'ri!');
+      }
+    });
+
+    // REGISTER FORM SUBMIT
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('registerName').value;
+      const email = document.getElementById('registerEmail').value;
+      const password = document.getElementById('registerPassword').value;
+      const confirmPassword = document.getElementById('registerConfirmPassword').value;
+      
+      // Validatsiya
+      if (password.length < 6) {
+        alert('Parol kamida 6 belgidan iborat bo\'lishi kerak!');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        alert('Parollar mos kelmadi!');
+        return;
+      }
+      
+      if (users.some(u => u.email === email)) {
+        alert('Bu email allaqachon ro\'yxatdan o\'tgan!');
+        return;
+      }
+      
+      // Yangi foydalanuvchi qo'shish
+      const newUser = { name, email, password };
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      // Modalni yopish va xabar ko'rsatish
+      authModal.classList.remove('show');
+      registerForm.reset();
+      
+      const firstName = name.split(' ')[0];
+      alert(`Tabriklaymiz, ${firstName}! Muvaffaqiyatli ro'yxatdan o'tdingiz. Endi tizimga kirishingiz mumkin.`);
+      
+      // Kirish formasiga o'tish
+      showLoginForm.click();
+    });
+
+    // PDF MODAL FUNKSIYALARI
+    closePdfBtn.addEventListener('click', () => {
+      pdfModal.classList.remove('show');
+      pdfFrame.src = '';
+    });
+
+    pdfModal.addEventListener('click', (e) => {
+      if (e.target === pdfModal) {
+        pdfModal.classList.remove('show');
+        pdfFrame.src = '';
+      }
+    });
+
+    downloadPdfBtn.addEventListener('click', () => {
+      if (currentPdfUrl) {
+        window.open(currentPdfUrl, '_blank');
+        alert('PDF yuklab olinmoqda...');
+      }
+    });
+
+    // ESC TUGMASI
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (authModal.classList.contains('show')) {
+          authModal.classList.remove('show');
+        }
+        if (pdfModal.classList.contains('show')) {
+          pdfModal.classList.remove('show');
+          pdfFrame.src = '';
+        }
+      }
+    });
+
+    // SAYTNI YUKLAGANDA
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBooks();
+      updateProfileSection();
+      
+      console.log('Kitoblar kutubxonasi yuklandi!');
+      console.log(`Jami kitoblar: ${books.length} ta`);
+      console.log(`PDF bilan kitoblar: ${books.filter(b => b.hasPdf).length} ta`);
+    });
+
+
+
+
+
+
+
+    // Yangi elementlarni olish
+const bookInfoModal = document.getElementById('book-info-modal');
+const bookInfoContent = document.getElementById('bookInfoContent');
+const closeBookModal = document.getElementById('closeBookModal');
+
+// Modalni yopish
+closeBookModal.addEventListener('click', () => {
+  bookInfoModal.classList.remove('show');
+});
+
+bookInfoModal.addEventListener('click', (e) => {
+  if (e.target === bookInfoModal) {
+    bookInfoModal.classList.remove('show');
+  }
+});
+
+// Ma'lumotni ko'rsatish funksiyasi (alert o'rniga)
+function showBookInfo(bookId) {
+  const book = books.find(b => b.id === bookId);
+  if (!book) return;
+
+  const pdfStatus = book.hasPdf 
+    ? `<p style="color: #27ae60; font-weight: bold;">✅ PDF mavjud — o'qish mumkin</p>`
+    : `<p style="color: #e74c3c; font-weight: bold;">❌ PDF hali yuklanmagan</p>`;
+
+  bookInfoContent.innerHTML = `
+    <img src="${book.image}" alt="${book.title}" style="width: 180px; height: auto; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+    <h3 style="font-size: 1.6rem; margin: 0.5rem 0;">${book.title}</h3>
+    <p style="color: #34495e; font-style: italic; margin: 0.3rem 0;">${book.author}</p>
+    <p style="color: #7f8c8d; font-size: 0.95rem; margin: 1rem 0;">
+      <strong>Kategoriya:</strong> ${getCategoryName(book.category)}
+    </p>
+    <p style="margin: 1.2rem 0; line-height: 1.5;">${book.description || "Bu kitob uchun batafsil tavsif hali qo'shilmagan."}</p>
+    ${pdfStatus}
+  `;
+
+  bookInfoModal.classList.add('show');
+}
+  </script>
+</body>
+</html>
